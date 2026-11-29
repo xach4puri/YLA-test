@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>სასწავლო ოლიმპიადა 2026 — რეგისტრაცია და პროფილი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark">O</span>
+        <span class="brand-text" id="headerTitle">ოლიმპიადა 2026</span>
+      </a>
+
+      <nav class="main-nav" aria-label="მთავარი ნავიგაცია">
+        <button type="button" class="nav-link" data-nav="home">მთავარი</button>
+        <button type="button" class="nav-link hidden" id="navProfileBtn" data-nav="profile">ჩემი პროფილი</button>
+        <button type="button" class="nav-link nav-link-admin hidden" id="navAdminBtn" data-nav="admin">მონაწილეთა ცხრილი</button>
+      </nav>
+
+      <div class="header-actions" id="headerGuestActions">
+        <button type="button" class="btn btn-ghost" data-nav="login">შესვლა</button>
+        <button type="button" class="btn btn-primary" id="headerRegisterBtn" data-nav="register">რეგისტრაცია</button>
+      </div>
+
+      <div class="header-actions hidden" id="headerUserActions">
+        <span class="user-pill" id="headerUserBadge"></span>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">გასვლა</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div id="globalToast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- მთავარი გვერდი (ინფორმაცია ოლიმპიადაზე + რეგისტრაციის ღილაკი) -->
+    <section id="view-home" class="view">
+      <div class="hero-card">
+        <div class="hero-badge-row">
+          <span class="badge badge-accent">ეროვნული სასწავლო ოლიმპიადა • 2026</span>
+          <span class="badge" id="homeStatusBadge">რეგისტრაცია ღიაა</span>
+        </div>
+
+        <h1 id="homeOlympiadTitle">ეროვნული სასწავლო ოლიმპიადა 2026</h1>
+        <p class="hero-lead">
+          ოლიმპიადის მიზანია მოსწავლეებისა და სტუდენტების ცოდნის გამოვლენა და წახალისება.
+          მონაწილეობის მისაღებად გაიარეთ რეგისტრაცია — რეგისტრაციისთანავე ავტომატურად მოხვდებით
+          თქვენს პროფილში, სადაც შეძლებთ განაცხადის სტატუსის ნახვასა და მონაცემების შემოწმებას.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-tile">
+            <span class="info-label">ჩატარების თარიღი</span>
+            <strong class="info-value" id="infoEventDate">2026 წლის 20 დეკემბერი</strong>
+          </div>
+          <div class="info-tile">
+            <span class="info-label">ჩატარების ფორმატი</span>
+            <strong class="info-value" id="infoFormat">ონლაინ და საგამოცდო ცენტრებში</strong>
+          </div>
+          <div class="info-tile">
+            <span class="info-label">რეგისტრაციის ბოლო ვადა</span>
+            <strong class="info-value" id="infoDeadline">—</strong>
+          </div>
+          <div class="info-tile">
+            <span class="info-label">დარჩენილი დრო / ადგილები</span>
+            <strong class="info-value" id="infoCountdown">—</strong>
+          </div>
+        </div>
+
+        <div class="rules-box">
+          <h2>მნიშვნელოვანი პირობები</h2>
+          <ul>
+            <li>რეგისტრაცია შესაძლებელია მხოლოდ ერთხელ თითოეული ელ-ფოსტით.</li>
+            <li>მითითებული ვადის ამოწურვის ან ლიმიტის შევსების შემდეგ რეგისტრაცია <strong>ავტომატურად დაიხურება</strong>.</li>
+            <li>მონაწილეთა სრული სია დაფარულია და ხელმისაწვდომია მხოლოდ ორგანიზატორებისა და ადმინისტრატორებისთვის.</li>
+          </ul>
+        </div>
+
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="heroRegisterBtn" data-nav="register">
+            რეგისტრაციის გავლა
+          </button>
+          <button type="button" class="btn btn-outline btn-lg" data-nav="login" id="heroLoginBtn">
+            უკვე რეგისტრირებული ვარ — შესვლა
+          </button>
+          <span class="registered-counter" id="homeRegisteredCounter"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- რეგისტრაციის ფორმა -->
+    <section id="view-register" class="view hidden">
+      <div class="card form-card">
+        <div class="card-header">
+          <h1>მონაწილის რეგისტრაცია</h1>
+          <p>შეავსეთ მონაცემები. რეგისტრაციის დასრულებისთანავე გაიხსნება თქვენი პროფილი.</p>
+        </div>
+
+        <div id="registerClosedBanner" class="alert alert-warning hidden"></div>
+        <div id="registerError" class="alert alert-error hidden"></div>
+
+        <form id="registerForm" class="form-grid" novalidate>
+          <div class="field field-full">
+            <label for="regFullName">სახელი და გვარი *</label>
+            <input id="regFullName" name="fullName" type="text" required placeholder="მაგ: გიორგი მაისურაძე" />
+          </div>
+
+          <div class="field">
+            <label for="regEmail">ელ-ფოსტა *</label>
+            <input id="regEmail" name="email" type="email" required placeholder="name@example.ge" />
+          </div>
+
+          <div class="field">
+            <label for="regPassword">პაროლი (მინ. 6 სიმბოლო) *</label>
+            <input id="regPassword" name="password" type="password" required minlength="6" placeholder="••••••••" />
+          </div>
+
+          <div class="field">
+            <label for="regPhone">ტელეფონის ნომერი *</label>
+            <input id="regPhone" name="phone" type="tel" required placeholder="+995 5XX XX XX XX" />
+          </div>
+
+          <div class="field">
+            <label for="regCity">ქალაქი / მუნიციპალიტეტი *</label>
+            <input id="regCity" name="city" type="text" required placeholder="მაგ: თბილისი" />
+          </div>
+
+          <div class="field">
+            <label for="regSchool">სკოლა / სასწავლებელი *</label>
+            <input id="regSchool" name="school" type="text" required placeholder="მაგ: №1 საჯარო სკოლა" />
+          </div>
+
+          <div class="field">
+            <label for="regGrade">კლასი / კურსი *</label>
+            <select id="regGrade" name="grade" required>
+              <option value="">აირჩიეთ...</option>
+              <option value="7">მე-7 კლასი</option>
+              <option value="8">მე-8 კლასი</option>
+              <option value="9">მე-9 კლასი</option>
+              <option value="10">მე-10 კლასი</option>
+              <option value="11">მე-11 კლასი</option>
+              <option value="12">მე-12 კლასი</option>
+              <option value="სტუდენტი">სტუდენტი</option>
+            </select>
+          </div>
+
+          <div class="field field-full checkbox-field">
+            <label class="checkbox-label">
+              <input id="regConsent" name="consent" type="checkbox" required />
+              <span>ვეთანხმები პერსონალური მონაცემების დამუშავებას ოლიმპიადის ორგანიზების მიზნით *</span>
+            </label>
+          </div>
+
+          <div class="field field-full form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="registerSubmitBtn">
+              რეგისტრაცია და პროფილში შესვლა
+            </button>
+            <button type="button" class="btn btn-ghost" data-nav="login">უკვე გაქვთ ანგარიში? შესვლა</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ავტორიზაციის ფორმა -->
+    <section id="view-login" class="view hidden">
+      <div class="card form-card form-card-narrow">
+        <div class="card-header">
+          <h1>სისტემაში შესვლა</h1>
+          <p>შედით თქვენს პროფილში ან ორგანიზატორის პანელში.</p>
+        </div>
+
+        <div id="loginError" class="alert alert-error hidden"></div>
+
+        <form id="loginForm" class="form-grid" novalidate>
+          <div class="field field-full">
+            <label for="loginEmail">ელ-ფოსტა</label>
+            <input id="loginEmail" name="email" type="email" required placeholder="name@example.ge" />
+          </div>
+
+          <div class="field field-full">
+            <label for="loginPassword">პაროლი</label>
+            <input id="loginPassword" name="password" type="password" required placeholder="••••••••" />
+          </div>
+
+          <div class="field field-full form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="loginSubmitBtn">შესვლა</button>
+            <button type="button" class="btn btn-ghost" data-nav="register" id="loginToRegisterBtn">რეგისტრაცია</button>
+          </div>
+        </form>
+
+        <details class="demo-box">
+          <summary>სადემონსტრაციო წვდომა (ტესტირებისთვის)</summary>
+          <div class="demo-list">
+            <button type="button" class="demo-fill" data-email="admin@olympiad.ge" data-pass="admin123">
+              <strong>ადმინისტრატორი:</strong> admin@olympiad.ge / admin123
+            </button>
+            <button type="button" class="demo-fill" data-email="organizer@olympiad.ge" data-pass="org123">
+              <strong>ორგანიზატორი:</strong> organizer@olympiad.ge / org123
+            </button>
+            <button type="button" class="demo-fill" data-email="luka.maisuradze@example.ge" data-pass="student123">
+              <strong>მონაწილე:</strong> luka.maisuradze@example.ge / student123
+            </button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- მონაწილის პროფილი -->
+    <section id="view-profile" class="view hidden">
+      <div class="card">
+        <div class="profile-top">
+          <div>
+            <span class="eyebrow">მონაწილის პირადი ბარათი</span>
+            <h1 id="profileFullNameHeading">—</h1>
+            <p class="muted" id="profileEmailText">—</p>
+          </div>
+          <div class="profile-badges">
+            <div class="code-chip">
+              <span>მონაწილის კოდი</span>
+              <strong id="profileCode">—</strong>
+            </div>
+            <span class="status-badge" id="profileStatusBadge">—</span>
+          </div>
+        </div>
+
+        <div class="alert alert-info" id="profileInfoNotice">
+          თქვენი განაცხადი დაფიქსირებულია სისტემაში. ორგანიზატორები ამოწმებენ მონაცემებს და განაახლებენ სტატუსს.
+        </div>
+
+        <div id="profileEditLockedNotice" class="alert alert-warning hidden">
+          რეგისტრაცია დასრულებულია — მონაცემების რედაქტირება დროებით შეზღუდულია.
+        </div>
+
+        <div id="profileError" class="alert alert-error hidden"></div>
+
+        <form id="profileForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="profFullName">სახელი და გვარი</label>
+            <input id="profFullName" name="fullName" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="profPhone">ტელეფონი</label>
+            <input id="profPhone" name="phone" type="tel" required />
+          </div>
+
+          <div class="field">
+            <label for="profCity">ქალაქი / მუნიციპალიტეტი</label>
+            <input id="profCity" name="city" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="profSchool">სკოლა / სასწავლებელი</label>
+            <input id="profSchool" name="school" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="profGrade">კლასი / კურსი</label>
+            <select id="profGrade" name="grade" required>
+              <option value="7">მე-7 კლასი</option>
+              <option value="8">მე-8 კლასი</option>
+              <option value="9">მე-9 კლასი</option>
+              <option value="10">მე-10 კლასი</option>
+              <option value="11">მე-11 კლასი</option>
+              <option value="12">მე-12 კლასი</option>
+              <option value="სტუდენტი">სტუდენტი</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>რეგისტრაციის თარიღი</label>
+            <input id="profCreatedAt" type="text" disabled />
+          </div>
+
+          <div class="field field-full form-actions">
+            <button type="submit" class="btn btn-primary" id="profileSaveBtn">მონაცემების განახლება</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ორგანიზატორის/ადმინის პანელი (მონაწილეთა ცხრილი + ავტო-დახურვის პარამეტრები) -->
+    <section id="view-admin" class="view hidden">
+      <div class="admin-header">
+        <div>
+          <span class="eyebrow">დახურული განყოფილება (მხოლოდ ორგანიზატორებისთვის)</span>
+          <h1>მონაწილეთა ცხრილი და მართვა</h1>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-outline" id="toggleSettingsBtn">ავტო-დახურვის პარამეტრები</button>
+          <button type="button" class="btn btn-outline" id="exportCsvBtn">CSV ექსპორტი</button>
+          <button type="button" class="btn btn-primary" id="openAddParticipantBtn">+ მონაწილის დამატება</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>სულ მონაწილე</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>დადასტურებული</span>
+          <strong id="statConfirmed">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>მოლოდინში</span>
+          <strong id="statPending">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>რეგისტრაცია</span>
+          <strong id="statRegState">—</strong>
+        </div>
+      </div>
+
+      <!-- ავტო-დახურვის პარამეტრების პანელი -->
+      <div id="settingsPanel" class="card settings-panel hidden">
+        <div class="card-header-row">
+          <h2>რეგისტრაციის ავტომატური დახურვის პარამეტრები</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="closeSettingsBtn">დახურვა</button>
+        </div>
+        <div id="settingsError" class="alert alert-error hidden"></div>
+        <form id="settingsForm" class="form-grid">
+          <div class="field">
+            <label for="setDeadline">რეგისტრაციის ბოლო ვადა (თარიღი და დრო)</label>
+            <input id="setDeadline" name="deadline" type="datetime-local" required />
+          </div>
+          <div class="field">
+            <label for="setMaxParticipants">მონაწილეთა მაქსიმალური ლიმიტი (ცარიელი = ულიმიტო)</label>
+            <input id="setMaxParticipants" name="maxParticipants" type="number" min="1" placeholder="მაგ: 500" />
+          </div>
+          <div class="field field-full checkbox-field">
+            <label class="checkbox-label">
+              <input id="setManualClosed" name="manualClosed" type="checkbox" />
+              <span>რეგისტრაციის ხელით შეჩერება (დაუყოვნებლივ დახურვა)</span>
+            </label>
+          </div>
+          <div class="field field-full form-actions">
+            <button type="submit" class="btn btn-primary">პარამეტრების შენახვა</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ფილტრები და ცხრილი -->
+      <div class="card table-card">
+        <div class="table-toolbar">
+          <input
+            type="search"
+            id="adminSearchInput"
+            class="toolbar-search"
+            placeholder="ძებნა: კოდი, სახელი, ელ-ფოსტა, ქალაქი ან სკოლა..."
+          />
+          <select id="adminStatusFilter" aria-label="სტატუსით ფილტრი">
+            <option value="all">ყველა სტატუსი</option>
+            <option value="pending">მოლოდინში</option>
+            <option value="confirmed">დადასტურებული</option>
+            <option value="rejected">უარყოფილი</option>
+          </select>
+          <select id="adminGradeFilter" aria-label="კლასით ფილტრი">
+            <option value="all">ყველა კლასი</option>
+            <option value="7">მე-7 კლასი</option>
+            <option value="8">მე-8 კლასი</option>
+            <option value="9">მე-9 კლასი</option>
+            <option value="10">მე-10 კლასი</option>
+            <option value="11">მე-11 კლასი</option>
+            <option value="12">მე-12 კლასი</option>
+            <option value="სტუდენტი">სტუდენტი</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="participants-table">
+            <thead>
+              <tr>
+                <th>კოდი</th>
+                <th>სახელი და გვარი</th>
+                <th>კონტაქტი</th>
+                <th>ქალაქი / სკოლა</th>
+                <th>კლასი</th>
+                <th>სტატუსი</th>
+                <th>შენიშვნა</th>
+                <th>მოქმედება</th>
+              </tr>
+            </thead>
+            <tbody id="participantsTableBody">
+              <tr>
+                <td colspan="8" class="empty-cell">იტვირთება...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- მოდალი: მონაწილის დამატება / რედაქტირება ორგანიზატორის მიერ -->
+  <div id="participantModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">მონაწილის დამატება</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalError" class="alert alert-error hidden"></div>
+      <form id="modalParticipantForm" class="form-grid">
+        <input type="hidden" id="modalParticipantId" />
+
+        <div class="field field-full">
+          <label for="modalFullName">სახელი და გვარი *</label>
+          <input id="modalFullName" type="text" required />
+        </div>
+
+        <div class="field" id="modalEmailWrap">
+          <label for="modalEmail">ელ-ფოსტა *</label>
+          <input id="modalEmail" type="email" required />
+        </div>
+
+        <div class="field">
+          <label for="modalPhone">ტელეფონი *</label>
+          <input id="modalPhone" type="tel" required />
+        </div>
+
+        <div class="field">
+          <label for="modalCity">ქალაქი *</label>
+          <input id="modalCity" type="text" required />
+        </div>
+
+        <div class="field">
+          <label for="modalSchool">სკოლა / სასწავლებელი *</label>
+          <input id="modalSchool" type="text" required />
+        </div>
+
+        <div class="field">
+          <label for="modalGrade">კლასი / კურსი *</label>
+          <select id="modalGrade" required>
+            <option value="7">მე-7 კლასი</option>
+            <option value="8">მე-8 კლასი</option>
+            <option value="9">მე-9 კლასი</option>
+            <option value="10">მე-10 კლასი</option>
+            <option value="11">მე-11 კლასი</option>
+            <option value="12">მე-12 კლასი</option>
+            <option value="სტუდენტი">სტუდენტი</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="modalStatus">სტატუსი</label>
+          <select id="modalStatus">
+            <option value="pending">მოლოდინში</option>
+            <option value="confirmed">დადასტურებული</option>
+            <option value="rejected">უარყოფილი</option>
+          </select>
+        </div>
+
+        <div class="field field-full">
+          <label for="modalNote">ორგანიზატორის შენიშვნა (მონაწილე ვერ ხედავს)</label>
+          <input id="modalNote" type="text" placeholder="მაგ: დოკუმენტები დაზუსტებულია" />
+        </div>
+
+        <div class="field field-full form-actions">
+          <button type="submit" class="btn btn-primary" id="modalSubmitBtn">შენახვა</button>
+          <button type="button" class="btn btn-ghost" id="cancelModalBtn">გაუქმება</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

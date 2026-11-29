@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: olympiad-registration-module
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+    # Если перейдёшь на платный план с Persistent Disk (например, mountPath: /var/data),
+    # добавь переменную окружения DB_PATH=/var/data/db.json, чтобы база не сбрасывалась при деплое.

@@ -1,0 +1,14 @@
+{
+  "name": "olympiad-registration-module",
+  "version": "1.0.0",
+  "description": "ოლიმპიადის რეგისტრაციის, პროფილისა და მონაწილეთა ცხრილის მოდული",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
